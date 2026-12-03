@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<!-- ========== HEAD : infos invisibles (titre de l'onglet, encodage, styles) ========== -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bogoss Running Club — On court ensemble</title>
+  <meta name="description" content="Bogoss Running Club : run club entre amis : sorties hebdomadaires, tous niveaux, café ou brunch après l'effort.">
+
+  <style>
+    /* ---------- Variables : change les couleurs ici, tout le site suit ---------- */
+    :root {
+      --couleur-principale: #a8cfae;   /* vert sauge pastel */
+      --couleur-sombre: #1f4d3a;       /* vert sapin */
+      --couleur-claire: #f5efe4;       /* beige */
+      --couleur-beige-clair: #fbf8f2;  /* beige très clair */
+      --couleur-pastel: #e3efe3;       /* vert d'eau pastel */
+      --couleur-texte: #2f3a33;
+      --arrondi: 14px;
+    }
+
+    /* ---------- Réglages de base ---------- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--couleur-texte);
+      background: var(--couleur-claire);
+      line-height: 1.6;
+    }
+
+    a { color: var(--couleur-sombre); font-weight: 600; }
+
+    .conteneur {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section { padding: 70px 0; }
+
+    h2 {
+      font-size: 2rem;
+      color: var(--couleur-sombre);
+      margin-bottom: 10px;
+    }
+
+    .sous-titre { color: #666; margin-bottom: 35px; }
+
+    /* ---------- Menu du haut ---------- */
+    nav {
+      background: var(--couleur-sombre);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav .conteneur {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+    .logo { color: white; font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+    .logo span { color: var(--couleur-principale); }
+    nav ul { list-style: none; display: flex; gap: 22px; }
+    nav ul a { color: white; text-decoration: none; font-size: 0.95rem; }
+    nav ul a:hover { color: var(--couleur-principale); }
+
+    /* ---------- Bandeau d'accueil ---------- */
+    .accueil {
+      background: linear-gradient(135deg, var(--couleur-sombre) 0%, #3d7a5f 100%);
+      color: white;
+      text-align: center;
+      padding: 110px 0 100px;
+    }
+    .accueil h1 { font-size: 3rem; line-height: 1.15; margin-bottom: 18px; }
+    .accueil h1 span { color: var(--couleur-principale); }
+    .accueil p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto 35px; }
+
+    .bouton {
+      display: inline-block;
+      background: var(--couleur-principale);
+      color: var(--couleur-sombre);
+      padding: 14px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s;
+    }
+    .bouton:hover { transform: scale(1.05); }
+
+    /* ---------- Cartes (utilisées dans plusieurs sections) ---------- */
+    .grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+    .carte {
+      background: white;
+      padding: 28px;
+      border-radius: var(--arrondi);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+    .carte .icone { font-size: 2.2rem; margin-bottom: 10px; }
+    .carte h3 { color: var(--couleur-sombre); margin-bottom: 8px; }
+    .etiquette {
+      display: inline-block;
+      background: var(--couleur-pastel);
+      color: var(--couleur-sombre);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    /* ---------- Section rendez-vous (fond blanc) ---------- */
+    .fond-blanc { background: var(--couleur-beige-clair); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--arrondi);
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    }
+    th, td { padding: 16px; text-align: left; border-bottom: 1px solid #eee; }
+    th { background: var(--couleur-sombre); color: white; }
+
+    /* ---------- Questions fréquentes ---------- */
+    details {
+      background: white;
+      border-radius: var(--arrondi);
+      padding: 18px 22px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    summary { font-weight: 700; cursor: pointer; color: var(--couleur-sombre); }
+    details p { margin-top: 10px; }
+
+    /* ---------- Section Rejoindre ---------- */
+    .rejoindre {
+      background: var(--couleur-principale);
+      color: var(--couleur-sombre);
+      text-align: center;
+    }
+    .rejoindre h2 { color: var(--couleur-sombre); }
+    .rejoindre .sous-titre { color: var(--couleur-sombre); }
+    .rejoindre .bouton { background: var(--couleur-sombre); color: var(--couleur-claire); margin: 6px; }
+
+    /* ---------- Pied de page ---------- */
+    footer {
+      background: var(--couleur-sombre);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 30px 0;
+      font-size: 0.9rem;
+    }
+
+    /* ---------- Adaptation mobile (écrans de moins de 700 px) ---------- */
+    @media (max-width: 700px) {
+      nav ul { display: none; }          /* on cache le menu sur petit écran */
+      .accueil h1 { font-size: 2.2rem; }
+      section { padding: 50px 0; }
+      th, td { padding: 12px 10px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+
+<!-- ========== BODY : tout ce qui s'affiche à l'écran ========== -->
+<body>
+
+  <!-- Menu de navigation : chaque lien saute vers une section grâce à son id -->
+  <nav>
+    <div class="conteneur">
+      <a href="#" class="logo">Bogoss <span>Running Club</span></a>
+      <ul>
+        <li><a href="#concept">Le concept</a></li>
+        <li><a href="#rendez-vous">Rendez-vous</a></li>
+        <li><a href="#apres-run">Après-run</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#rejoindre">Rejoindre</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Bandeau d'accueil -->
+  <header class="accueil">
+    <div class="conteneur">
+      <h1>On court ensemble,<br><span>on repart plus forts.</span></h1>
+      <p>Un run club entre potes, ouvert à tous les niveaux. Pas de chrono imposé, juste des kilomètres partagés et un bon café à l'arrivée.</p>
+      <a href="#rejoindre" class="bouton">Je rejoins le club</a>
+    </div>
+  </header>
+
+  <!-- Section 1 : le concept -->
+  <section id="concept">
+    <div class="conteneur">
+      <h2>Le concept</h2>
+      <p class="sous-titre">Trois règles simples, c'est tout.</p>
+      <div class="grille">
+        <div class="carte">
+          <div class="icone">🤝</div>
+          <h3>Personne ne court seul</h3>
+          <p>On adapte l'allure au groupe. Si ça part trop vite, on fait deux groupes et on se retrouve à l'arrivée.</p>
+        </div>
+        <div class="carte">
+          <div class="icone">🏃</div>
+          <h3>Tous niveaux</h3>
+          <p>Tu débutes ou tu prépares un marathon : il y a une place pour toi. Le seul prérequis, c'est l'envie.</p>
+        </div>
+        <div class="carte">
+          <div class="icone">☕</div>
+          <h3>L'après compte autant</h3>
+          <p>Chaque sortie se termine autour d'un café ou d'un brunch. C'est là que le club se construit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2 : les rendez-vous (un tableau HTML) -->
+  <section id="rendez-vous" class="fond-blanc">
+    <div class="conteneur">
+      <h2>Nos rendez-vous</h2>
+      <p class="sous-titre">À adapter : remplace les infos entre crochets par les vôtres.</p>
+      <table>
+        <tr>
+          <th>Quand</th>
+          <th>Format</th>
+          <th>Distance</th>
+          <th>Départ</th>
+        </tr>
+        <tr>
+          <td>Mardi, 19h30</td>
+          <td>Sortie afterwork</td>
+          <td>5 à 7 km</td>
+          <td>[Lieu de rendez-vous]</td>
+        </tr>
+        <tr>
+          <td>Jeudi, 19h30</td>
+          <td>Fractionné</td>
+          <td>~6 km</td>
+          <td>[Piste ou parc]</td>
+        </tr>
+        <tr>
+          <td>Dimanche, 10h</td>
+          <td>Sortie longue + brunch</td>
+          <td>10 à 15 km</td>
+          <td>[Lieu de rendez-vous]</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Section 3 : les formats de course -->
+  <section>
+    <div class="conteneur">
+      <h2>Nos formats</h2>
+      <p class="sous-titre">Chaque séance a son objectif.</p>
+      <div class="grille">
+        <div class="carte">
+          <span class="etiquette">Débutant bienvenu</span>
+          <h3>La sortie cool</h3>
+          <p>Allure où l'on peut discuter. Parfait pour découvrir le club et décompresser après le boulot.</p>
+        </div>
+        <div class="carte">
+          <span class="etiquette">Progression</span>
+          <h3>Le fractionné</h3>
+          <p>Échauffement, séries courtes, retour au calme. Chacun court à son rythme, on s'encourage.</p>
+        </div>
+        <div class="carte">
+          <span class="etiquette">Endurance</span>
+          <h3>La sortie longue</h3>
+          <p>Le rendez-vous du dimanche. On allonge la distance tranquillement, puis direction le brunch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4 : l'après-run -->
+  <section id="apres-run" class="fond-blanc">
+    <div class="conteneur">
+      <h2>L'après-run</h2>
+      <p class="sous-titre">Récupérer, manger, écouter du bon son.</p>
+      <div class="grille">
+        <div class="carte">
+          <div class="icone">🍳</div>
+          <h3>Le brunch protéiné</h3>
+          <p>Œufs, saumon, fromage blanc, fruits : on choisit des adresses qui proposent de quoi bien récupérer après l'effort.</p>
+        </div>
+        <div class="carte">
+          <div class="icone">🎧</div>
+          <h3>La playlist du club</h3>
+          <p>Une playlist commune où chacun ajoute ses morceaux pour courir. Lien à venir : <a href="#">[lien playlist]</a></p>
+        </div>
+        <div class="carte">
+          <div class="icone">🏅</div>
+          <h3>Les courses ensemble</h3>
+          <p>Un 10 km, un semi, un trail ? On choisit une course par saison et on s'y prépare en groupe.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5 : questions fréquentes (les balises details/summary s'ouvrent au clic, sans JavaScript) -->
+  <section id="faq">
+    <div class="conteneur">
+      <h2>Questions fréquentes</h2>
+      <p class="sous-titre">Clique sur une question pour voir la réponse.</p>
+
+      <details>
+        <summary>Est-ce que c'est payant ?</summary>
+        <p>Non. Le club est gratuit. Chacun paie seulement son café ou son brunch.</p>
+      </details>
+      <details>
+        <summary>Je n'ai jamais couru, je peux venir ?</summary>
+        <p>Oui ! Viens à la sortie cool du mardi : on ne laisse personne derrière.</p>
+      </details>
+      <details>
+        <summary>Il faut s'inscrire avant chaque sortie ?</summary>
+        <p>Pas obligatoire, mais un petit message sur le groupe nous aide à savoir combien on sera.</p>
+      </details>
+      <details>
+        <summary>Et s'il pleut ?</summary>
+        <p>On court quand même (sauf orage). La pluie, c'est ce qui forge les légendes du club.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Section 6 : rejoindre -->
+  <section id="rejoindre" class="rejoindre">
+    <div class="conteneur">
+      <h2>Rejoins le club</h2>
+      <p class="sous-titre">Toutes les sorties sont annoncées sur le groupe. Viens courir avec nous.</p>
+      <a href="#" class="bouton">Groupe WhatsApp</a>
+      <a href="#" class="bouton">Instagram</a>
+      <a href="#" class="bouton">Strava</a>
+    </div>
+  </section>
+
+  <!-- Pied de page -->
+  <footer>
+    <p>Bogoss Running Club — fondé par Victor et ses potes · 2026</p>
+  </footer>
+
+</body>
+</html>
